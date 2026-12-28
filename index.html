@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mobile World — Apna Experience Batao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#fffaf3;
+    --card:#ffffff;
+    --ink:#2a1603;
+    --muted:#7a5c3e;
+    --line:#f0ddc4;
+    --orange:#e85d04;
+    --orange-dark:#c24e02;
+    --gold:#f5a623;
+    --gold-soft:#fff3d6;
+    --bar:#201105;
+    --bar-ink:#fff7ea;
+    --input:#fffdf9;
+    --wa:#1faa55;
+    --wa-dark:#178a44;
+    --shadow:0 18px 44px rgba(146,64,14,.14), 0 2px 8px rgba(146,64,14,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17100a;
+      --card:#24180f;
+      --ink:#fff3e2;
+      --muted:#c9a87f;
+      --line:#43301d;
+      --orange:#ff7a1a;
+      --orange-dark:#ff8c3a;
+      --gold:#ffb52e;
+      --gold-soft:#3a2a10;
+      --bar:#0f0904;
+      --bar-ink:#fff7ea;
+      --input:#1c130b;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Hind",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(560px 300px at 50% -90px, rgba(245,166,35,.22), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,a,input,textarea{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+
+  /* ---- thin top bar ---- */
+  .topbar{
+    background:var(--bar);
+    color:var(--bar-ink);
+    border-bottom:3px solid var(--gold);
+  }
+  .topbar-in{
+    max-width:560px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    padding:9px 16px;
+  }
+  .mark{
+    width:34px;height:34px;flex:0 0 34px;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,#ff8a00,#e85d04);
+    color:#fff;border-radius:9px;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;
+  }
+  .shop-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;line-height:1.05}
+  .shop-sub{font-size:12.5px;color:#e8c99a;line-height:1.2}
+  .timing{
+    margin-left:auto;flex:0 0 auto;
+    font-size:12.5px;font-weight:700;color:#ffd98a;
+    border:1px solid rgba(255,217,138,.45);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  main{max-width:560px;margin:0 auto;padding:20px 16px 28px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:26px 20px 22px;
+    text-align:center;
+  }
+  @media(min-width:640px){ main{padding-top:34px} .card{padding:34px 34px 28px} }
+
+  .points-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--gold-soft);
+    color:var(--orange-dark);
+    border:1px solid var(--line);
+    font-weight:700;font-size:13.5px;
+    padding:5px 13px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){ .points-pill{color:#ffc46b} }
+  .points-pill svg{width:15px;height:15px;fill:var(--gold)}
+
+  h1,h2{
+    font-family:"Baloo 2",sans-serif;
+    font-weight:800;line-height:1.12;
+    margin:14px 0 6px;
+    font-size:clamp(29px,8vw,38px);
+    letter-spacing:.01em;
+  }
+  .lede{margin:0;color:var(--muted);font-size:16.5px;line-height:1.45}
+  .lede strong{color:var(--ink)}
+
+  /* ---- stars ---- */
+  .stars{
+    display:flex;justify-content:center;gap:4px;
+    margin:24px 0 4px;
+  }
+  .star{
+    width:58px;height:58px;min-height:58px;
+    border:0;background:transparent;padding:4px;
+    border-radius:14px;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .15s ease;
+  }
+  @media(max-width:380px){ .star{width:52px;height:52px} }
+  .star svg{width:100%;height:100%;display:block}
+  .star path{
+    fill:none;stroke:#d8b98c;stroke-width:1.6;stroke-linejoin:round;
+    transition:fill .15s ease, stroke .15s ease;
+  }
+  .star.on path{fill:var(--gold);stroke:#d98a06}
+  .star:active{transform:scale(1.14)}
+  .star:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .star-label{
+    min-height:28px;margin:2px 0 0;
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:18px;color:var(--orange-dark);
+  }
+  @media (prefers-color-scheme: dark){ .star-label{color:#ffc46b} }
+  .scale{
+    display:flex;justify-content:space-between;
+    max-width:320px;margin:0 auto;
+    font-size:12.5px;color:var(--muted);font-weight:600;
+  }
+
+  /* ---- screens ---- */
+  .screen{display:none}
+  .screen.active{display:block;animation:in .28s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .screen.active{animation:none}
+    .star{transition:none}
+  }
+
+  .chosen-stars{display:flex;justify-content:center;gap:3px;margin-top:6px}
+  .chosen-stars svg{width:30px;height:30px}
+  .chosen-stars path{fill:none;stroke:#d8b98c;stroke-width:1.6;stroke-linejoin:round}
+  .chosen-stars .on path{fill:var(--gold);stroke:#d98a06}
+
+  .big-btn{
+    display:flex;align-items:center;justify-content:center;gap:11px;
+    width:100%;min-height:60px;
+    margin-top:22px;padding:14px 18px;
+    border-radius:16px;border:0;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;
+    text-decoration:none;text-align:center;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .big-btn:active{transform:scale(.985)}
+  .big-btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .btn-google{
+    background:#fff;color:#1f1f1f;
+    border:2px solid #e3e3e3;
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+  }
+  .btn-google svg{width:24px;height:24px;flex:0 0 24px}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 22px rgba(31,170,85,.32)}
+  .btn-wa svg{width:25px;height:25px;flex:0 0 25px;fill:#fff}
+  .btn-wa-main{
+    min-height:80px;
+    margin-top:16px;
+    padding:18px 20px;
+    border:2px solid #0f7a38;
+    border-radius:19px;
+    background:linear-gradient(180deg,#25ba5f,#149447);
+    box-shadow:0 16px 32px rgba(20,148,71,.38), inset 0 1px 0 rgba(255,255,255,.35);
+    font-size:25px;
+    letter-spacing:.01em;
+  }
+  .btn-wa-main svg{width:33px;height:33px;flex:0 0 33px}
+  @media(max-width:380px){
+    .btn-wa-main{min-height:74px;font-size:23px;padding:16px}
+    .btn-wa-main svg{width:30px;height:30px;flex-basis:30px}
+  }
+
+  .points-note{
+    margin:18px 0 0;
+    background:var(--gold-soft);
+    border:1px dashed var(--gold);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:15.5px;line-height:1.45;font-weight:600;
+  }
+  .points-note b{color:var(--orange-dark);font-size:17px}
+  @media (prefers-color-scheme: dark){ .points-note b{color:#ffc46b} }
+
+  .back{
+    display:inline-block;margin-top:18px;
+    min-height:40px;padding:8px 10px;
+    background:none;border:0;
+    color:var(--muted);font-weight:700;font-size:15px;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+
+  /* ---- low-rating form ---- */
+  form{text-align:left;margin-top:18px}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+  label .opt{color:var(--muted);font-weight:600;font-size:13px}
+  textarea,input[type="text"],input[type="tel"]{
+    width:100%;
+    background:var(--input);
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:12px 14px;
+    font-size:16px;color:var(--ink);
+    outline:none;
+  }
+  textarea{min-height:104px;resize:vertical;line-height:1.45}
+  input[type="text"],input[type="tel"]{min-height:52px}
+  textarea:focus,input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,93,4,.16)}
+  .err{display:none;color:#c62828;font-weight:700;font-size:14px;margin:8px 0 0}
+  @media (prefers-color-scheme: dark){ .err{color:#ff9a8a} }
+  .err.show{display:block}
+  .wa-hint{margin:10px 0 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .confirm{
+    display:none;
+    margin:16px 0 0;
+    padding:16px 16px 14px;
+    border-radius:16px;
+    background:#e9f9ef;
+    border:1.5px solid #9adbb2;
+    color:#14532d;
+    text-align:center;
+  }
+  @media (prefers-color-scheme: dark){
+    .confirm{background:#12351f;border-color:#256b3f;color:#c9f5d8}
+  }
+  .confirm.show{display:block;animation:in .28s ease both}
+  @media (prefers-reduced-motion: reduce){ .confirm.show{animation:none} }
+  .confirm-title{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;line-height:1.2;
+  }
+  .confirm-title svg{width:27px;height:27px;flex:0 0 27px}
+  .confirm p{margin:6px 0 0;font-size:14.5px;line-height:1.45}
+  .optional-note{
+    margin:20px 0 0;padding-top:16px;
+    border-top:1px solid var(--line);
+    text-align:center;color:var(--muted);
+    font-size:13.5px;line-height:1.45;font-weight:600;
+  }
+  .google-small{
+    display:block;text-align:center;margin-top:16px;
+    min-height:40px;padding:8px;
+    color:var(--muted);font-size:14.5px;font-weight:600;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+
+  /* ---- footer ---- */
+  .shop-info{
+    text-align:center;margin-top:20px;
+    color:var(--muted);font-size:14.5px;line-height:1.55;
+  }
+  .shop-info a{
+    display:inline-block;padding:6px 4px;min-height:36px;
+    font-weight:800;color:var(--orange-dark);text-decoration:none;font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){ .shop-info a{color:#ffc46b} }
+  .shop-info a.mark-us-footer{
+    display:none;margin-top:2px;
+    color:var(--muted);font-size:14.5px;font-weight:600;
+    text-decoration:none;
+  }
+  .shop-info a.mark-us-footer.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark" aria-hidden="true">MW</div>
+    <div>
+      <div class="shop-name">Mobile World</div>
+      <div class="shop-sub">Pratap Bazaar, Chheharta, Amritsar</div>
+    </div>
+    <div class="timing">11 AM – 9 PM</div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- Screen 1 : rating -->
+    <section class="screen active" id="screen-rate" aria-label="Rating do">
+      <span class="points-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+        Review par 50 loyalty points
+      </span>
+      <h1>Apna experience batao</h1>
+      <p class="lede"><strong>Mobile World</strong> se shopping kaisi rahi?<br>Sirf ek tap karo, bas.</p>
+
+      <div class="stars" id="stars" role="group" aria-label="1 se 5 star chuno"></div>
+      <p class="star-label" id="star-label" aria-live="polite">&nbsp;</p>
+      <div class="scale" aria-hidden="true"><span>1 · Kharab</span><span>Badhiya · 5</span></div>
+    </section>
+
+    <!-- Screen 2a : 4-5 stars -->
+    <section class="screen" id="screen-happy" aria-label="Dhanyavaad">
+      <div class="chosen-stars" data-chosen></div>
+      <h2>Dhanyavaad ji! 🙏</h2>
+      <p class="lede">Aapko hamari service achhi lagi, ye sunkar khushi hui.<br>Ek minute me Google par review de do — isse doosre customers ko bhi madad milegi.</p>
+
+      <a class="big-btn btn-google" href="https://search.google.com/local/writereview?placeid=ChIJWUe9wjRlGTkRNufJO95aopc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Google par review do
+      </a>
+
+      <p class="points-note">Review dikhane par counter par<br><b>50 loyalty points</b> milenge 🎁</p>
+
+      <button class="back" type="button" data-back>← Rating badlo</button>
+    </section>
+
+    <!-- Screen 2b : 1-3 stars -->
+    <section class="screen" id="screen-sorry" aria-label="Shikayat bhejo">
+      <div class="chosen-stars" data-chosen></div>
+      <h2>Sorry ji, kya dikkat hui?</h2>
+      <p class="lede">Aapki baat seedha shop tak pahunchegi.<br>Hum khud call karke dikkat hal karenge.</p>
+
+      <form id="complaint-form" novalidate>
+        <label for="complaint">Apni dikkat likho</label>
+        <textarea id="complaint" placeholder="Jaise — phone ki delivery late hui, ya staff ne sahi jaankari nahi di…"></textarea>
+        <p class="err" id="complaint-err">Pehle apni dikkat likh do, phir bhejo.</p>
+
+        <p class="optional-note">Naam ya mobile jodna chaaho to bhar do — phir neeche wala “Shop ko bhejo” button dabao.</p>
+
+        <label for="cust-name">Aapka naam <span class="opt">(chaaho to)</span></label>
+        <input type="text" id="cust-name" autocomplete="name" placeholder="Naam">
+
+        <label for="cust-mobile">Mobile number <span class="opt">(chaaho to — call karne ke liye)</span></label>
+        <input type="tel" id="cust-mobile" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number">
+
+        <button class="big-btn btn-wa btn-wa-main" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+          Shop ko bhejo
+        </button>
+        <p class="wa-hint">Button dabate hi WhatsApp khulega — message taiyaar milega, bas Send kar dena.</p>
+
+        <div class="confirm" id="sent-confirm" role="status" aria-live="polite">
+          <div class="confirm-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1faa55"/><path d="M8 12.5l2.6 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Dhanyavaad, hum jald call karenge
+          </div>
+          <p>WhatsApp par message taiyaar hai — bas Send kar dena, phir hum aapse baat karke dikkat hal karenge.</p>
+        </div>
+      </form>
+
+      <button class="back" type="button" data-back>← Rating badlo</button>
+    </section>
+
+  </div>
+
+  <div class="shop-info">
+    <div>Mobile World, Pratap Bazaar, Chheharta, Amritsar · Roz 11 AM – 9 PM</div>
+    <a class="google-small mark-us-footer" id="mark-us" href="https://search.google.com/local/writereview?placeid=ChIJWUe9wjRlGTkRNufJO95aopc" target="_blank" rel="noopener">Mark us</a>
+    <div><a href="tel:+919592717735">9592717735</a> · <a href="tel:+917347342219">7347342219</a></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var LABELS = ["", "Bahut kharab 😞", "Kharab 🙁", "Theek-thaak 😐", "Achha 🙂", "Bahut badhiya 😍"];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>';
+  var rating = 0;
+  var starsEl = document.getElementById('stars');
+  var labelEl = document.getElementById('star-label');
+  var starBtns = [];
+
+  for (var i = 1; i <= 5; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'star';
+      b.innerHTML = STAR;
+      b.setAttribute('aria-label', n + ' star — ' + LABELS[n].replace(/\s*\S+$/, ''));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ pick(n); });
+      b.addEventListener('mouseenter', function(){ paint(n); });
+      b.addEventListener('focus', function(){ paint(n); });
+      starsEl.appendChild(b);
+      starBtns.push(b);
+    })(i);
+  }
+  starsEl.addEventListener('mouseleave', function(){ paint(rating); });
+
+  function paint(n){
+    starBtns.forEach(function(b, idx){
+      b.classList.toggle('on', idx < n);
+      b.setAttribute('aria-pressed', idx < rating ? 'true' : 'false');
+    });
+    labelEl.innerHTML = n ? LABELS[n] : '&nbsp;';
+  }
+
+  function show(id){
+    ['screen-rate','screen-happy','screen-sorry'].forEach(function(s){
+      document.getElementById(s).classList.toggle('active', s === id);
+    });
+    document.getElementById('mark-us').classList.toggle('show', id === 'screen-sorry');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function paintChosen(){
+    document.querySelectorAll('[data-chosen]').forEach(function(box){
+      box.innerHTML = '';
+      for (var i = 1; i <= 5; i++) {
+        var span = document.createElement('span');
+        if (i <= rating) span.className = 'on';
+        span.innerHTML = STAR;
+        box.appendChild(span);
+      }
+    });
+  }
+
+  function pick(n){
+    rating = n;
+    paint(n);
+    paintChosen();
+    setTimeout(function(){
+      show(n >= 4 ? 'screen-happy' : 'screen-sorry');
+    }, 380);
+  }
+
+  document.querySelectorAll('[data-back]').forEach(function(b){
+    b.addEventListener('click', function(){
+      rating = 0;
+      paint(0);
+      document.getElementById('sent-confirm').classList.remove('show');
+      show('screen-rate');
+    });
+  });
+
+  document.getElementById('complaint-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var complaint = document.getElementById('complaint').value.trim();
+    var name = document.getElementById('cust-name').value.trim();
+    var mobile = document.getElementById('cust-mobile').value.trim();
+    var err = document.getElementById('complaint-err');
+    var confirmBox = document.getElementById('sent-confirm');
+    if (!complaint) {
+      confirmBox.classList.remove('show');
+      err.classList.add('show');
+      document.getElementById('complaint').focus();
+      return;
+    }
+    err.classList.remove('show');
+    confirmBox.classList.add('show');
+    var lines = [
+      'Namaste Mobile World, mera experience ' + rating + '/5 star raha.',
+      'Dikkat: ' + complaint
+    ];
+    if (name) lines.push('Naam: ' + name);
+    if (mobile) lines.push('Mobile: ' + mobile);
+    var url = 'https://wa.me/919592717735?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
