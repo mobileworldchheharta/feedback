@@ -146,12 +146,6 @@
     font-family:"Baloo 2",sans-serif;font-weight:700;font-size:18px;color:var(--orange-dark);
   }
   @media (prefers-color-scheme: dark){ .star-label{color:#ffc46b} }
-  .scale{
-    display:flex;justify-content:space-between;
-    max-width:320px;margin:0 auto;
-    font-size:12.5px;color:var(--muted);font-weight:600;
-  }
-
   /* ---- screens ---- */
   .screen{display:none}
   .screen.active{display:block;animation:in .28s ease both}
@@ -262,12 +256,6 @@
   }
   .confirm-title svg{width:27px;height:27px;flex:0 0 27px}
   .confirm p{margin:6px 0 0;font-size:14.5px;line-height:1.45}
-  .optional-note{
-    margin:20px 0 0;padding-top:16px;
-    border-top:1px solid var(--line);
-    text-align:center;color:var(--muted);
-    font-size:13.5px;line-height:1.45;font-weight:600;
-  }
   .google-small{
     display:block;text-align:center;margin-top:16px;
     min-height:40px;padding:8px;
@@ -315,12 +303,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
         Review par 50 loyalty points
       </span>
-      <h1>Apna experience batao</h1>
+      <h1>Rate Us !!</h1>
       <p class="lede"><strong>Mobile World</strong> se shopping kaisi rahi?<br>Sirf ek tap karo, bas.</p>
 
       <div class="stars" id="stars" role="group" aria-label="1 se 5 star chuno"></div>
       <p class="star-label" id="star-label" aria-live="polite">&nbsp;</p>
-      <div class="scale" aria-hidden="true"><span>1 · Kharab</span><span>Badhiya · 5</span></div>
     </section>
 
     <!-- Screen 2a : 4-5 stars -->
@@ -350,12 +337,10 @@
         <textarea id="complaint" placeholder="Jaise — phone ki delivery late hui, ya staff ne sahi jaankari nahi di…"></textarea>
         <p class="err" id="complaint-err">Pehle apni dikkat likh do, phir bhejo.</p>
 
-        <p class="optional-note">Naam ya mobile jodna chaaho to bhar do — phir neeche wala “Shop ko bhejo” button dabao.</p>
-
-        <label for="cust-name">Aapka naam <span class="opt">(chaaho to)</span></label>
+        <label for="cust-name">Aapka naam</label>
         <input type="text" id="cust-name" autocomplete="name" placeholder="Naam">
 
-        <label for="cust-mobile">Mobile number <span class="opt">(chaaho to — call karne ke liye)</span></label>
+        <label for="cust-mobile">Mobile number</label>
         <input type="tel" id="cust-mobile" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number">
 
         <button class="big-btn btn-wa btn-wa-main" type="submit">
